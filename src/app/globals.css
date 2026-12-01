@@ -1098,7 +1098,7 @@ button {
 
 .prices {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
   align-items: stretch;
 }
@@ -1178,15 +1178,6 @@ button {
 .price-info b {
   color: var(--ink);
   font-weight: 600;
-}
-
-@media (max-width: 960px) {
-  .prices {
-    grid-template-columns: 1fr 1fr;
-  }
-  .price-info {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 600px) {

@@ -7,18 +7,12 @@ export default function Prices() {
   return (
     <section className="section section--tint prices-section" id="price">
       <div className="container">
-        <SectionHead
-          label="Стоимость"
-          title="Стоимость участия"
-          lead="Формат участия и набор возможностей одинаковы — отличается только срок бронирования."
-        />
+        <SectionHead label="Стоимость" title="Стоимость участия" />
         <div className="prices">
-          {PRICES.map((p, i) => (
-            <Reveal as="article" className={`card price${p.featured ? " price--featured" : ""}`} key={p.name} delay={i * 0.08}>
-              {p.featured && <span className="price__badge">Выгоднее</span>}
+          {PRICES.map((p) => (
+            <Reveal as="article" className="card price price--featured" key={p.name}>
               <h3 className="h3">{p.name}</h3>
               <p className="price__value">{p.price}</p>
-              <p className="price__early">{p.term}</p>
               <ul className="price__list">
                 {INCLUDED.map((f) => (
                   <li key={f}>
@@ -27,7 +21,7 @@ export default function Prices() {
                   </li>
                 ))}
               </ul>
-              <TrackedLink goal="signup_click" href="#signup" className={`btn ${p.featured ? "btn--primary" : "btn--outline"} btn--wide`}>
+              <TrackedLink goal="signup_click" href="#signup" className="btn btn--primary btn--wide">
                 Забронировать
               </TrackedLink>
             </Reveal>
