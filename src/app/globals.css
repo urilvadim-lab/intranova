@@ -4216,3 +4216,10 @@ body {
   font-size: 13px;
   color: var(--on-night-muted);
 }
+
+/* на весь экран видео показываем целиком (вертикальное — с полями по бокам), а не обрезаем */
+video:fullscreen,
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  background: #000;
+}
