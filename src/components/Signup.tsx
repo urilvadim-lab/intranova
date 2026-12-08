@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { track } from "@/analytics";
-import { CONTACTS, EVENT } from "@/content";
+import { CONTACTS, EVENT, PRICES } from "@/content";
 import Icon from "./Icon";
 import { Reveal } from "./Reveal";
 import TrackedLink from "./TrackedLink";
@@ -18,7 +18,7 @@ export default function Signup() {
     try {
       // GitHub Pages не выполняет серверный код — заявки уходят на почту через FormSubmit
       const data = new FormData(e.currentTarget);
-      data.append("_subject", `Заявка на интенсив: ${data.get("name")}`);
+      data.append("_subject", `Предзапись на январский интенсив: ${data.get("name")}`);
       data.append("_template", "table");
       data.append("_captcha", "false");
       const res = await fetch(`https://formsubmit.co/ajax/${CONTACTS.email}`, {
@@ -40,15 +40,15 @@ export default function Signup() {
       <div className="methods__aura" aria-hidden="true" />
       <div className="container signup__grid">
         <Reveal className="signup__intro">
-          <p className="label">Запись</p>
-          <h2 className="h2">Оставьте заявку на интенсив</h2>
+          <p className="label">Предзапись</p>
+          <h2 className="h2">Оставьте предзапись на январский интенсив</h2>
           <p className="signup__lead">
-            Мы свяжемся с вами, забронируем место, ответим на вопросы и пришлём реквизиты для оплаты и
-            адрес площадки.
+            Предзапись ни к чему не обязывает. Мы первыми сообщим вам дату и тему, закрепим место по цене{" "}
+            {PRICES[0].price} ({PRICES[0].term.toLowerCase()}) и ответим на вопросы.
           </p>
           <ul className="signup__facts">
             <li>
-              <Icon name="calendar" size={18} /> {EVENT.dateLabel}, {EVENT.time}
+              <Icon name="calendar" size={18} /> {EVENT.dateLabel}, {EVENT.time} практики
             </li>
             <li>
               <Icon name="pin" size={18} /> {EVENT.city}, {EVENT.metro}
@@ -104,7 +104,7 @@ export default function Signup() {
                 </span>
               </label>
               <button className="btn btn--primary btn--wide" disabled={status === "sending"}>
-                {status === "sending" ? "Отправляем…" : "Отправить заявку"}
+                {status === "sending" ? "Отправляем…" : "Оставить предзапись"}
               </button>
               {status === "error" && (
                 <p className="form__error" role="alert">

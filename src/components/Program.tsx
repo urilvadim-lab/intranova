@@ -9,12 +9,12 @@ export default function Program() {
         <div className="program__head">
           <SectionHead
             label="Программа дня"
-            title={`${EVENT.dateLabel}, ${EVENT.time}`}
-            lead="Шесть этапов в течение дня. Расписание предварительное и может уточняться."
+            title={`Как был устроен день ${EVENT.pastDateLabel}`}
+            lead="Шесть этапов, 6 часов практики. Новый интенсив пройдёт в том же формате — программу опубликуем вместе с темой."
           />
           <Reveal>
             <TrackedLink goal="signup_click" href="#signup" className="btn btn--primary">
-              Записаться
+              Оставить предзапись
             </TrackedLink>
           </Reveal>
         </div>

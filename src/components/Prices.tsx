@@ -7,12 +7,18 @@ export default function Prices() {
   return (
     <section className="section section--tint prices-section" id="price">
       <div className="container">
-        <SectionHead label="Стоимость" title="Стоимость участия" />
+        <SectionHead
+          label="Стоимость"
+          title="Стоимость участия"
+          lead="Формат участия одинаковый — по предзаписи дешевле."
+        />
         <div className="prices">
-          {PRICES.map((p) => (
-            <Reveal as="article" className="card price price--featured" key={p.name}>
+          {PRICES.map((p, i) => (
+            <Reveal as="article" className={`card price${p.featured ? " price--featured" : ""}`} key={p.name} delay={i * 0.08}>
+              {p.featured && <span className="price__badge">Выгоднее</span>}
               <h3 className="h3">{p.name}</h3>
               <p className="price__value">{p.price}</p>
+              <p className="price__early">{p.term}</p>
               <ul className="price__list">
                 {INCLUDED.map((f) => (
                   <li key={f}>
@@ -21,8 +27,8 @@ export default function Prices() {
                   </li>
                 ))}
               </ul>
-              <TrackedLink goal="signup_click" href="#signup" className="btn btn--primary btn--wide">
-                Забронировать
+              <TrackedLink goal="signup_click" href="#signup" className={`btn ${p.featured ? "btn--primary" : "btn--outline"} btn--wide`}>
+                {p.featured ? "Оставить предзапись" : "Забронировать"}
               </TrackedLink>
             </Reveal>
           ))}
@@ -30,7 +36,10 @@ export default function Prices() {
             <p className="h3">Что важно знать</p>
             <ul>
               <li>
-                <b>{EVENT.dateLabel}</b>, {EVENT.weekday}, {EVENT.time}
+                <b>{EVENT.dateLabel}</b> — точную дату и тему сообщим записавшимся первыми
+              </li>
+              <li>
+                <b>{EVENT.time}</b> практики, те же ведущие и формат
               </li>
               <li>
                 <b>{EVENT.city}, {EVENT.metro}</b> — {EVENT.place.toLowerCase()}
@@ -42,7 +51,7 @@ export default function Prices() {
         </div>
         <Reveal className="prices__note">
           <span className="hero__seats-dot" aria-hidden="true" />
-          Количество мест ограничено. Рекомендуем бронировать участие заранее.
+          Количество мест ограничено, часть мест уже занята по предзаписи.
         </Reveal>
       </div>
     </section>

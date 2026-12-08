@@ -1,9 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
 import { track } from "@/analytics";
-import { EVENT, SPEAKERS } from "@/content";
+import { EVENT, PRICES, SPEAKERS } from "@/content";
 import dynamic from "next/dynamic";
 import Icon from "./Icon";
 import NeuroCanvas from "./NeuroCanvas";
@@ -16,24 +15,10 @@ const NeuroSwarm = dynamic(() => import("./neuro/NeuroSwarm"), { ssr: false });
 
 export type HeroVisual = "network" | "face" | "dance" | "dancer" | "swarm";
 
-function useCountdown(target: string) {
-  const [left, setLeft] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setLeft(Math.max(0, new Date(target).getTime() - Date.now()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [target]);
-  if (left === null) return null;
-  const s = Math.floor(left / 1000);
-  return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
-}
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function Hero({ visual = "network" }: { visual?: HeroVisual }) {
   const reduce = useReducedMotion();
-  const t = useCountdown(EVENT.startsAt);
+  const early = PRICES[0];
+  const full = PRICES[1];
   const fade = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const } };
 
@@ -54,21 +39,22 @@ export default function Hero({ visual = "network" }: { visual?: HeroVisual }) {
       <div className="container hero__inner">
         <div className="hero__content">
           <motion.p className="chip" {...fade(0.05)}>
-            <span className="chip__dot" /> Однодневный интенсив · офлайн
+            <span className="chip__dot" /> Открыта предзапись · январь 2027
           </motion.p>
 
           <motion.h1 className="h1 hero__title" {...fade(0.12)}>
-            <span className="hero__line">Интенсив практической</span>
+            <span className="hero__line">Следующий интенсив</span>
             <span className="hero__line">
-              работы с <span className="grad">психосоматикой</span>
+              <span className="grad">INTRANOVA</span>
             </span>
-            <span className="hero__title-2">и&nbsp;внутренним состоянием</span>
+            <span className="hero__title-2">новая тема&nbsp;— скоро объявим</span>
           </motion.h1>
 
           <motion.p className="hero__lead" {...fade(0.2)}>
-            Работа с телесными симптомами, тревогой, эмоциональным напряжением и психологическим компонентом заболеваний.
+            Первый интенсив прошёл {EVENT.pastDateLabel}. Следующий — в январе: те же ведущие и тот же формат, 6 часов
+            практики в небольшой группе.
             <span className="hero__lead-2">
-              Современные психологические и гипнотические методы терапии и саморегуляции.
+              Современные психологические, телесные и гипнотические методы.
             </span>
           </motion.p>
 
@@ -98,17 +84,17 @@ export default function Hero({ visual = "network" }: { visual?: HeroVisual }) {
             <p className="hero__seats">
               <span className="hero__seats-dot" aria-hidden="true" />
               {EVENT.seats ? `Всего ${EVENT.seats} мест. ` : "Количество мест ограничено. "}
-              Места бронируются заранее
+              Часть мест уже занята по предзаписи
             </p>
             <p className="hero__group-title">Небольшая группа — внимание каждому участнику</p>
           </motion.div>
 
           <motion.div className="hero__actions" {...fade(0.36)}>
             <a href="#signup" className="btn btn--primary" onClick={() => track("signup_click")}>
-              Записаться <Icon name="arrow" size={18} />
+              Оставить предзапись <Icon name="arrow" size={18} />
             </a>
-            <a href="#program" className="btn btn--outline-light">
-              Программа
+            <a href="#recap" className="btn btn--outline-light">
+              Как это было
             </a>
           </motion.div>
 
@@ -125,22 +111,14 @@ export default function Hero({ visual = "network" }: { visual?: HeroVisual }) {
           </motion.a>
         </div>
 
-        <motion.div className="countdown" {...fade(0.5)} aria-label="До начала интенсива">
-          <p className="countdown__label">До начала</p>
-          <div className="countdown__row">
-            {[
-              [t?.d, "дней"],
-              [t?.h, "часов"],
-              [t?.m, "минут"],
-              [t?.s, "секунд"],
-            ].map(([v, l]) => (
-              <div className="countdown__cell" key={l as string}>
-                <span className="countdown__num">{v === undefined ? "--" : pad(v as number)}</span>
-                <span className="countdown__unit">{l}</span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+        {/* вместо таймера (точной даты пока нет) — цена предзаписи */}
+        <motion.a href="#price" className="countdown preprice" {...fade(0.5)}>
+          <p className="countdown__label">Цена по предзаписи</p>
+          <p className="preprice__value">{early.price}</p>
+          <p className="preprice__term">
+            {early.term.toLowerCase()} · затем {full.price}
+          </p>
+        </motion.a>
       </div>
     </section>
   );

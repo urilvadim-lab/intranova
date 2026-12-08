@@ -38,10 +38,10 @@ export default function Header() {
           ))}
         </nav>
         <span className="header__date">
-          {EVENT.dateLabel} · {EVENT.city}
+          {EVENT.dateLabel} · предзапись
         </span>
         <a href="#signup" className="btn btn--primary btn--sm header__cta" onClick={() => track("signup_click")}>
-          Записаться
+          Предзапись
         </a>
         <button
           className={`burger${open ? " burger--open" : ""}`}
@@ -80,7 +80,7 @@ export default function Header() {
                   setOpen(false);
                 }}
               >
-                Записаться · {EVENT.dateLabel}
+                Предзапись · {EVENT.dateLabel}
               </a>
             </div>
           </motion.nav>

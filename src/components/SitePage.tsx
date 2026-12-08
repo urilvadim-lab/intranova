@@ -10,6 +10,7 @@ import Methods from "@/components/Methods";
 import Outcomes from "@/components/Outcomes";
 import Prices from "@/components/Prices";
 import Program from "@/components/Program";
+import Recap from "@/components/Recap";
 import Signup from "@/components/Signup";
 import Videos from "@/components/Videos";
 import Why from "@/components/Why";
@@ -21,6 +22,7 @@ export default function SitePage({ visual = "network", theme }: { visual?: HeroV
       <Header />
       <main>
         <Hero visual={visual} />
+        <Recap />
         <About />
         <Format />
         <Methods />
