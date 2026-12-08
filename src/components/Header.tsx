@@ -38,7 +38,7 @@ export default function Header() {
           ))}
         </nav>
         <span className="header__date">
-          {EVENT.dateLabel} · предзапись
+          {EVENT.dateLabel}
         </span>
         <a href="#signup" className="btn btn--primary btn--sm header__cta" onClick={() => track("signup_click")}>
           Предзапись
