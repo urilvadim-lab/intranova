@@ -36,6 +36,14 @@
   gap: 20px;
 }
 
+.kf-top__identity {
+  color: var(--on-night);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 .kf-top__nav {
   gap: clamp(14px, 2.6vw, 36px);
   color: var(--on-night-muted);

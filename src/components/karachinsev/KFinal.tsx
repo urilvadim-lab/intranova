@@ -1,7 +1,5 @@
 import "@fontsource/literata/400.css";
 import Icon from "@/components/Icon";
-import Logo from "@/components/Logo";
-import { EVENT } from "@/content";
 import { Diplomas } from "./KClient";
 import "./practice.css";
 
@@ -64,7 +62,7 @@ export default function KFinal() {
     <div className="kf">
       <header className="kf-top">
         <div className="kf-wrap kf-top__bar">
-          <a href="/" aria-label="На главную Intranova"><Logo /></a>
+          <a className="kf-top__identity" href="#top" aria-label="Александр Карачинцев — к началу страницы">А. Карачинцев</a>
           <nav className="kf-top__nav" aria-label="Разделы">
             <a href="#formats">Психоанализ</a>
             <a href="#requests">Краткосрочная работа</a>
@@ -291,9 +289,6 @@ export default function KFinal() {
             <a href={IG} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href={VK} target="_blank" rel="noopener noreferrer">ВКонтакте</a>
             <a href={YT} target="_blank" rel="noopener noreferrer">YouTube</a>
-          </p>
-          <p>
-            <a href="/">{EVENT.title} — {EVENT.dateLabel}</a>
           </p>
         </div>
       </footer>
