@@ -111,8 +111,10 @@ export default function KFinal() {
                 и страдание связаны с тем, что повторяется в жизни и отношениях.
               </p>
               <p>Индивидуальные встречи очно в Москве и онлайн.</p>
-              <div className="kf-next-step">
-                <h3>Как начать психоанализ</h3>
+            </div>
+            <div className="kf-next-step kf-full-row">
+              <h3>Как начать психоанализ</h3>
+              <div className="kf-copy-grid kf-copy-grid--three">
                 <p>
                   В первом сообщении напишите, что хотите начать психоанализ и сколько сессий в неделю вам было бы удобно.
                 </p>
@@ -125,39 +127,39 @@ export default function KFinal() {
                   На первой встрече можно обсудить, что привело вас к психоанализу. Если решите продолжить,
                   встречи проходят регулярно, обычно от одного до трёх раз в неделю.
                 </p>
-                <a className="kf-section-link" href="#contact">Перейти к контактам <Icon name="arrow" size={17} /></a>
               </div>
+              <a className="kf-section-link" href="#contact">Перейти к контактам <Icon name="arrow" size={17} /></a>
             </div>
           </div>
         </section>
 
         <section className="kf-sec kf-sec--alt" id="requests">
-          <div className="kf-wrap kf-cols">
+          <div className="kf-wrap kf-flow">
             <Head title="Краткосрочная работа" />
-            <div className="kf-prose">
-              <p className="kf-lead2">Индивидуальные встречи очно в Москве и онлайн.</p>
-              <ul className="kf-list" aria-label="Запросы для краткосрочной работы">
-                {SHORT_REQUESTS.map((request) => (
-                  <li key={request}><Icon name="check" size={17} />{request}</li>
-                ))}
-              </ul>
-              <div className="kf-next-step">
-                <h3>Как начать краткосрочную работу</h3>
+            <p className="kf-lead2">Индивидуальные встречи очно в Москве и онлайн.</p>
+            <ul className="kf-list" aria-label="Запросы для краткосрочной работы">
+              {SHORT_REQUESTS.map((request) => (
+                <li key={request}><Icon name="check" size={17} />{request}</li>
+              ))}
+            </ul>
+            <div className="kf-next-step">
+              <h3>Как начать краткосрочную работу</h3>
+              <div className="kf-copy-grid">
                 <p>Напишите мне, что хотите начать краткосрочную работу, и коротко опишите ваш запрос.</p>
                 <p>
                   На первой встрече уточним задачу и обсудим, что вы хотели бы изменить.
                   Длительность работы определяется индивидуально с учётом запроса и вашей ситуации.
                 </p>
-                <a className="kf-section-link" href="#contact">Перейти к контактам <Icon name="arrow" size={17} /></a>
               </div>
+              <a className="kf-section-link" href="#contact">Перейти к контактам <Icon name="arrow" size={17} /></a>
             </div>
           </div>
         </section>
 
         <section className="kf-sec" id="about">
-          <div className="kf-wrap kf-cols">
+          <div className="kf-wrap kf-flow">
             <Head title="Обо мне" />
-            <div className="kf-prose">
+            <div className="kf-copy-grid kf-copy-grid--three kf-bio">
               <p className="kf-lead2">
                 Я клинический психолог и психоаналитик. Практикую с 2018 года.
                 Работал в семейном психологическом центре, где в том числе занимался психосоматикой.
@@ -175,34 +177,40 @@ export default function KFinal() {
         </section>
 
         <section className="kf-sec kf-sec--education" id="education">
-          <div className="kf-wrap kf-cols">
-            <Head title="Образование и профессиональная практика" />
-            <div>
-              <dl className="kf-edu">
+          <div className="kf-wrap kf-flow">
+            <Head title="Образование" />
+            <dl className="kf-edu">
+              <div>
                 <dt>2018</dt>
                 <dd><b>Бакалавриат, психология</b> КФУ им. В. И. Вернадского, кафедра глубинной психологии и психотерапии</dd>
+              </div>
+              <div>
                 <dt>2020</dt>
                 <dd><b>Магистратура, психология</b> КФУ им. В. И. Вернадского, кафедра глубинной психологии и психотерапии</dd>
+              </div>
+              <div>
                 <dt>2020</dt>
                 <dd><b>Клиническая психология</b> Профессиональная переподготовка, КФУ им. В. И. Вернадского, 828 часов</dd>
+              </div>
+              <div>
                 <dt>2022</dt>
                 <dd><b>Психоанализ Фрейда–Лакана</b></dd>
-              </dl>
-              <p className="kf-note">Также: гипнотерапия, сенсомоторный психосинтез, когнитивно-поведенческая терапия, психосоматика.</p>
-              <Diplomas />
-              <div className="kf-beyond">
-                <h3>Профессиональная практика</h3>
-                <p>
-                  Прохожу личный анализ, регулярно участвую в супервизиях, интервизиях и чтениях.
-                  Веду супервизии для коллег и читаю лекции о гипнотерапии и психосоматике в Академии им. Бехтерева.
-                </p>
               </div>
+            </dl>
+            <p className="kf-note">Также: гипнотерапия, сенсомоторный психосинтез, когнитивно-поведенческая терапия, психосоматика.</p>
+            <Diplomas />
+            <div className="kf-beyond kf-copy-grid">
+              <h3>Профессиональная практика</h3>
+              <p>
+                Прохожу личный анализ, регулярно участвую в супервизиях, интервизиях и чтениях.
+                Веду супервизии для коллег и читаю лекции о гипнотерапии и психосоматике в Академии им. Бехтерева.
+              </p>
             </div>
           </div>
         </section>
 
         <section className="kf-sec kf-sec--alt" id="faq">
-          <div className="kf-wrap kf-cols">
+          <div className="kf-wrap kf-flow">
             <Head title="Вопросы о психоанализе" />
             <div className="kf-faq">
               {FAQ.map((f) => (
@@ -216,16 +224,18 @@ export default function KFinal() {
         </section>
 
         <section className="kf-sec kf-sec--contact" id="contact">
-          <div className="kf-wrap kf-cols">
+          <div className="kf-wrap kf-flow">
             <Head title="Как договориться о встрече" />
-            <div className="kf-prose">
-              <p className="kf-lead2">
-                Напишите мне, чтобы договориться о встрече. Можно коротко рассказать, что вас беспокоит.
-                Индивидуальные встречи для взрослых и подростков.
-              </p>
-              <Contacts />
-              <p>На первой встрече поговорим о том, что привело вас и чего вы ждёте от работы. Встреча длится 50 минут.</p>
-              <ul className="kf-info kf-info--contact">
+            <div className="kf-copy-grid">
+              <div className="kf-prose">
+                <p className="kf-lead2">
+                  Напишите мне, чтобы договориться о встрече. Можно коротко рассказать, что вас беспокоит.
+                  Индивидуальные встречи для взрослых и подростков.
+                </p>
+                <Contacts />
+                <p>На первой встрече поговорим о том, что привело вас и чего вы ждёте от работы. Встреча длится 50 минут.</p>
+              </div>
+              <ul className="kf-info">
                 <li>
                   <b>Очно</b> — Москва, ул. Кравченко, 11, м. Проспект Вернадского.{" "}
                   <a href={MAP} target="_blank" rel="noopener noreferrer">Посмотреть на карте</a>
