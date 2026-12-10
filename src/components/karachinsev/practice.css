@@ -39,7 +39,7 @@
 .kf-top__nav {
   gap: clamp(14px, 2.6vw, 36px);
   color: var(--on-night-muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .kf-top__nav a:hover {
@@ -82,16 +82,20 @@
 
 .kf-kicker {
   color: #d3c9ba;
-  font-size: clamp(0.66rem, 1.2vw, 0.82rem);
+  font-size: clamp(0.76rem, 1.2vw, 0.9rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.kf-kicker span {
+  display: block;
 }
 
 .kf-h1 {
   margin-block: 16px 22px;
-  font: 400 clamp(49px, 6.5vw, 104px)/0.99 var(--kf-display);
-  letter-spacing: -0.07em;
+  font: 400 clamp(52px, 5.4vw, 78px)/1.04 var(--kf-display);
+  letter-spacing: -0.055em;
 }
 
 .kf-h1 span {
@@ -100,8 +104,14 @@
   color: #e0d8cc;
 }
 
+.kf-h1--idea {
+  font-size: clamp(42px, 4.5vw, 65px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
 .kf-lead {
-  max-width: 46ch;
+  max-width: 43ch;
   font-size: clamp(1.05rem, 1.55vw, 1.29rem);
   color: #e8e4de;
 }
@@ -171,11 +181,52 @@
 }
 
 .kf-sec {
-  padding-block: clamp(53px, 7vw, 98px);
+  padding-block: clamp(64px, 8vw, 112px);
 }
 
 .kf-sec--alt {
   background: #efede8;
+}
+
+.kf-sec--recognition {
+  background: #f2f0eb;
+  padding-block: clamp(64px, 6vw, 88px);
+}
+
+.kf-sec--recognition .kf-flow {
+  gap: clamp(24px, 3vw, 36px);
+}
+
+.kf-sec--recognition .kf-h2,
+.kf-recognition,
+.kf-recognition__after,
+.kf #formats .kf-h2,
+.kf #formats .kf-prose,
+.kf #formats .kf-next-step {
+  width: 100%;
+  max-width: 780px;
+}
+
+.kf-sec--recognition .kf-h2 {
+  max-width: 18ch;
+}
+
+.kf-recognition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kf-recognition p {
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+  font: 400 clamp(1.18rem, 1.8vw, 1.55rem)/1.48 var(--kf-display);
+  letter-spacing: -0.02em;
+}
+
+.kf-recognition__after {
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.35vw, 1.15rem);
 }
 
 .kf-sec--education {
@@ -184,15 +235,25 @@
 
 .kf-cols {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  column-gap: clamp(24px, 5vw, 80px);
-  row-gap: clamp(22px, 3.4vw, 44px);
+  row-gap: clamp(28px, 4vw, 42px);
+}
+
+.kf #formats .kf-prose {
+  max-width: 68ch;
+  color: #41434d;
+  font-size: clamp(1.06rem, 1.35vw, 1.15rem);
+  line-height: 1.68;
+}
+
+.kf #formats .kf-prose .kf-lead2 {
+  line-height: 1.52;
 }
 
 .kf-flow {
   display: grid;
-  gap: clamp(22px, 3.4vw, 44px);
+  gap: clamp(28px, 4vw, 52px);
 }
 
 .kf-full-row {
@@ -202,8 +263,8 @@
 .kf-h2 {
   text-wrap: balance;
   overflow-wrap: break-word;
-  font: 400 clamp(34px, 4.65vw, 67px)/1.07 var(--kf-display);
-  letter-spacing: -0.054em;
+  font: 400 clamp(34px, 4vw, 56px)/1.12 var(--kf-display);
+  letter-spacing: -0.035em;
 }
 
 .kf-next-step {
@@ -219,6 +280,32 @@
 
 .kf-copy-grid--three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kf-start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  color: var(--muted);
+}
+
+.kf-start-grid > div {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kf-start-grid > div:last-child {
+  border-bottom: 0;
+}
+
+.kf-start-grid h4 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.kf-start-grid__fee {
+  max-width: 72ch;
 }
 
 .kf-next-step .kf-copy-grid,
@@ -279,8 +366,17 @@
   max-width: 70ch;
 }
 
+.kf-bio {
+  max-width: 72ch;
+  color: var(--muted);
+}
+
+.kf-bio p + p {
+  margin-top: 20px;
+}
+
 .kf-prose p + p {
-  margin-top: 14px;
+  margin-top: 22px;
 }
 
 .kf-lead2 {
@@ -420,7 +516,7 @@
   border: 1px solid var(--night-line);
   border-radius: 100px;
   color: var(--on-night);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .kf-contacts a:first-child {
@@ -432,6 +528,11 @@
 
 .kf-contacts a:hover {
   border-color: #e2dacf;
+}
+
+.kf-contact__closing {
+  color: var(--on-night);
+  font: 400 clamp(1.25rem, 2vw, 1.6rem)/1.4 var(--kf-display);
 }
 
 .kf-info {
@@ -451,7 +552,7 @@
   background: var(--kf-deep);
   color: var(--on-night-muted);
   border-top: 1px solid var(--night-line);
-  font-size: 0.87rem;
+  font-size: 0.95rem;
 }
 
 .kf-foot__grid,
@@ -506,6 +607,8 @@
   }
 
   .kf-copy-grid,
+  .kf-start-grid,
+  .kf-recognition,
   .kf-list,
   .kf-edu,
   .kf-faq {
@@ -549,6 +652,10 @@
   .kf-h1 {
     font-size: clamp(43px, 11vw, 73px);
     margin-block: 12px 14px;
+  }
+
+  .kf-h1--idea {
+    font-size: clamp(38px, 8vw, 54px);
   }
 
   .kf-hero__place {
