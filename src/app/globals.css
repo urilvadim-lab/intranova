@@ -3095,6 +3095,20 @@ button {
   color: var(--kf-accent);
 }
 
+.kf-formats {
+  display: grid;
+  gap: 16px;
+}
+.kf-formats .kf-card {
+  margin: 0;
+  padding: clamp(16px, 3vw, 24px);
+}
+.kf-formats h3,
+.kf-beyond h3 {
+  margin: 0 0 12px;
+  color: var(--kf-ink);
+  font-size: 1.15rem;
+}
 .kf-prose {
   max-width: 620px;
 }

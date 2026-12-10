@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import KFinal from "@/components/karachinsev/KFinal";
 
+const description =
+  "Александр Карачинцев, клинический психолог и психоаналитик. Краткосрочная работа с психосоматикой и регулярные психоаналитические встречи. Москва и онлайн.";
+
 export const metadata: Metadata = {
   title: "Александр Карачинцев — психоаналитик и клинический психолог · Москва и онлайн",
-  description:
-    "Психоаналитик, клинический психолог. Практика с 2018 года. Взрослые и подростки. Сессии очно в Москве (м. Проспект Вернадского) и онлайн.",
+  description,
+  alternates: { canonical: "/karachinsev/" },
   openGraph: {
     title: "Александр Карачинцев — психоаналитик",
-    description: "Психоаналитик, клинический психолог. Москва и онлайн.",
+    description,
     locale: "ru_RU",
     type: "profile",
     url: "https://intranova.ru/karachinsev/",
